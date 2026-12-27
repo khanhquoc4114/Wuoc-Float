@@ -16,7 +16,6 @@ import androidx.core.app.NotificationCompat
 class VolumeService : Service() {
 
     private lateinit var windowManager: WindowManager
-    private lateinit var upButton: Button
     private lateinit var downButton: Button
     private lateinit var stopButton: Button
 
@@ -54,7 +53,7 @@ class VolumeService : Service() {
 
     private fun showFloatingButtons() {
         // onStartCommand có thể được gọi nhiều lần, tránh thêm trùng nút
-        if (::upButton.isInitialized) return
+        if (::downButton.isInitialized) return
 
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
 
@@ -85,15 +84,11 @@ class VolumeService : Service() {
         layoutParams.x = 0
         layoutParams.y = 0
 
-        upButton = Button(this).apply {
-            text = "+"
-            alpha = 0.2f
-            setOnClickListener { changeVolume(AudioManager.ADJUST_RAISE) }
-        }
 
         downButton = Button(this).apply {
             text = "-"
             alpha = 0.2f
+            // Giảm một nấc và hiện thanh âm lượng hệ thống để kéo chỉnh
             setOnClickListener { changeVolume(AudioManager.ADJUST_LOWER) }
         }
 
@@ -104,9 +99,6 @@ class VolumeService : Service() {
 //            }
 //        }
 
-        windowManager.addView(upButton, layoutParams)
-
-        layoutParams.y += heightInPx // Dịch chuyển nút xuống để không chồng lên nút tăng
         windowManager.addView(downButton, layoutParams)
     }
 
@@ -121,9 +113,6 @@ class VolumeService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
-        if (::upButton.isInitialized) {
-            windowManager.removeView(upButton)
-        }
         if (::downButton.isInitialized) {
             windowManager.removeView(downButton)
         }
