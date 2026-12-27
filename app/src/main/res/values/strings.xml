@@ -1,4 +1,29 @@
 <resources>
     <string name="app_name">Wuoc Float</string>
     <string name="title_activity_main">MainActivity</string>
+    <string name="scan_document">Quét tài liệu</string>
+    <string name="scan_choose_format">Lưu tài liệu dưới dạng</string>
+    <string name="scan_format_pdf">PDF (gộp tất cả các trang)</string>
+    <string name="scan_format_jpg">Ảnh JPG (mỗi trang một ảnh)</string>
+    <string name="scan_discard">Bỏ bản quét</string>
+    <string name="scan_saved_pdf">Đã lưu vào Download/WuocFloat</string>
+    <string name="scan_saved_jpg">Đã lưu vào Pictures/WuocFloat</string>
+    <string name="scan_share">Chia sẻ tài liệu</string>
+    <string name="scan_open_failed">Không mở được trình quét. Hãy kiểm tra mạng và Google Play Services</string>
+    <string name="scan_save_failed">Không lưu được tài liệu, hãy thử lại</string>
+    <string name="scan_storage_denied">Cần quyền bộ nhớ để lưu tài liệu</string>
+    <string name="scan_read_failed">Không đọc được trang này</string>
+    <string name="scan_preview">Xem trước bản quét</string>
+    <string name="scan_page">Trang %1$d/%2$d</string>
+    <string name="scan_previous_page">Trước</string>
+    <string name="scan_next_page">Sau</string>
+    <string name="scan_whiten">Làm trắng nền</string>
+    <string name="scan_brightness">Độ sáng</string>
+    <string name="scan_contrast">Tương phản</string>
+    <string name="scan_grayscale">Đen trắng</string>
+    <string name="scan_reset">Đặt lại</string>
+    <string name="scan_save">Lưu</string>
+    <string name="scan_saving">Đang lưu…</string>
+    <string name="scan_discard_title">Bỏ bản quét này?</string>
+    <string name="scan_keep_editing">Tiếp tục chỉnh</string>
 </resources>
