@@ -1,6 +1,5 @@
 package com.example.wuocfloat
 
-import android.annotation.SuppressLint
 import android.app.*
 import android.content.Context
 import android.content.Intent
@@ -8,6 +7,7 @@ import android.graphics.PixelFormat
 import android.media.AudioManager
 import android.os.Build
 import android.os.IBinder
+import android.provider.Settings
 import android.view.Gravity
 import android.view.WindowManager
 import android.widget.Button
@@ -21,12 +21,19 @@ class VolumeService : Service() {
     private lateinit var stopButton: Button
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // Phải gọi startForeground trước, kể cả khi sắp dừng service
         createNotification()
+
+        // Quyền có thể đã bị thu hồi khi hệ thống khởi động lại service
+        if (!Settings.canDrawOverlays(this)) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
         showFloatingButtons()
         return START_STICKY
     }
 
-    @SuppressLint("ForegroundServiceType")
     private fun createNotification() {
         val channelId = "volume_service"
         val channelName = "Volume Button Service"
@@ -46,6 +53,9 @@ class VolumeService : Service() {
     }
 
     private fun showFloatingButtons() {
+        // onStartCommand có thể được gọi nhiều lần, tránh thêm trùng nút
+        if (::upButton.isInitialized) return
+
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
 
         val widthInDp = 50
@@ -96,7 +106,7 @@ class VolumeService : Service() {
 
         windowManager.addView(upButton, layoutParams)
 
-        layoutParams.y += 100 // Dịch chuyển nút xuống để không chồng lên nút tăng
+        layoutParams.y += heightInPx // Dịch chuyển nút xuống để không chồng lên nút tăng
         windowManager.addView(downButton, layoutParams)
     }
 

@@ -23,16 +23,17 @@ class MainActivity : ComponentActivity() {
 
     private var isServiceRunning = false
 
-    private val overlayPermissionLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == RESULT_OK) {
-            if (Settings.canDrawOverlays(this)) {
-                Toast.makeText(this, "Đã cấp quyền hiển thị nổi", Toast.LENGTH_SHORT).show()
-                if (!isServiceRunning) {
-                    startVolumeService()
-                }
-            } else {
-                Toast.makeText(this, "Chưa cấp quyền, không thể chạy service", Toast.LENGTH_LONG).show()
+    private val overlayPermissionLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        // Màn hình cấp quyền không trả về RESULT_OK, nên kiểm tra quyền trực tiếp
+        if (Settings.canDrawOverlays(this)) {
+            Toast.makeText(this, "Đã cấp quyền hiển thị nổi", Toast.LENGTH_SHORT).show()
+            if (!isServiceRunning) {
+                startVolumeService()
+                isServiceRunning = true
+                updateButtonText()
             }
+        } else {
+            Toast.makeText(this, "Chưa cấp quyền, không thể chạy service", Toast.LENGTH_LONG).show()
         }
     }
 
