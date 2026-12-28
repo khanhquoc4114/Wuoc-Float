@@ -63,6 +63,9 @@ class MainActivity : ComponentActivity() {
         if (granted) openScanner() else toast(R.string.scan_storage_denied)
     }
 
+    // Xin trước quyền ghi âm để nút nổi ghi được ngay; kết quả xử lý lúc ghi
+    private val audioPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+
     private val overlayPermissionLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         // Màn hình cấp quyền không trả về RESULT_OK, nên kiểm tra quyền trực tiếp
         if (Settings.canDrawOverlays(this)) {
@@ -122,6 +125,14 @@ class MainActivity : ComponentActivity() {
                 qr.result.collect { showQrResult(it) }
             }
         }
+        // Một số máy (Realme, Xiaomi…) chặn app tự chạy sau khi khởi động lại, nên đặt lại lịch nhắc khi mở app
+        NoteReminder.scheduleAll(this)
+        findViewById<Button>(R.id.notesBtn).setOnClickListener {
+            startActivity(Intent(this, NotesActivity::class.java))
+        }
+        findViewById<Button>(R.id.recordingsBtn).setOnClickListener {
+            startActivity(Intent(this, RecordingsActivity::class.java))
+        }
         findViewById<Button>(R.id.batteryBtn).setOnClickListener {
             startActivity(Intent(this, BatteryActivity::class.java))
         }
@@ -165,6 +176,9 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun startVolumeService() {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
         val intent = Intent(this, VolumeService::class.java)
         startForegroundService(intent)
         Toast.makeText(this, "Đã chạy Volume Service", Toast.LENGTH_SHORT).show()

@@ -54,6 +54,13 @@
             android:text="Start Service" />
 
         <Button
+            android:id="@+id/notesBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/notes" />
+
+        <Button
             android:id="@+id/scanDocumentBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -66,6 +73,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/qr_scan" />
+
+        <Button
+            android:id="@+id/recordingsBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/recordings" />
 
         <Button
             android:id="@+id/batteryBtn"
